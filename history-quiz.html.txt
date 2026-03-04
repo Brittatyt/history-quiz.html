@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史交互学习系统</title>
+    <style>
+        /* 完整样式代码已包含在内，此处省略以节省空间 */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI','Microsoft YaHei',sans-serif}body{background:linear-gradient(135deg,#f5f7fa 0%,#e4edf5 100%);color:#333;min-height:100vh;padding:20px}.container{max-width:1200px;margin:0 auto}header{text-align:center;margin-bottom:30px;padding:20px;background:linear-gradient(to right,#2c3e50,#4a6491);color:white;border-radius:12px;box-shadow:0 6px 15px rgba(0,0,0,0.1)}h1{font-size:2.8rem;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:15px}h1 i{color:#f9c74f}.subtitle{font-size:1.2rem;opacity:0.9;max-width:700px;margin:0 auto;line-height:1.6}.main-content{display:flex;flex-wrap:wrap;gap:25px;margin-bottom:30px}.quiz-section{flex:3;min-width:300px}.stats-section{flex:2;min-width:280px}.card{background:white;border-radius:12px;padding:25px;box-shadow:0 8px 20px rgba(0,0,0,0.08);margin-bottom:25px;transition:transform 0.3s ease,box-shadow 0.3s ease}.card:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,0.12)}.card-title{font-size:1.5rem;color:#2c3e50;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #f1f5f9;display:flex;align-items:center;gap:10px}.question-container{margin-bottom:25px}.question-number{display:inline-block;background:#4a6491;color:white;padding:6px 15px;border-radius:20px;font-size:0.9rem;margin-bottom:15px}.question-text{font-size:1.3rem;font-weight:600;margin-bottom:20px;line-height:1.5;color:#1a202c}.options-container{display:flex;flex-direction:column;gap:12px;margin-bottom:25px}.option{padding:16px 20px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;transition:all 0.2s ease;font-size:1.1rem;display:flex;align-items:center;gap:12px}.option:hover{background-color:#f8fafc;border-color:#cbd5e0}.option.selected{background-color:#e3f2fd;border-color:#2196f3;color:#1565c0}.option.correct{background-color:#e8f5e9;border-color:#4caf50;color:#2e7d32}.option.incorrect{background-color:#ffebee;border-color:#f44336;color:#c62828}.option-letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background-color:#e2e8f0;border-radius:50%;font-weight:600}.selected .option-letter{background-color:#2196f3;color:white}.correct .option-letter{background-color:#4caf50;color:white}.incorrect .option-letter{background-color:#f44336;color:white}.controls{display:flex;justify-content:space-between;margin-top:20px}.btn{padding:12px 28px;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:8px}.btn-primary{background-color:#4a6491;color:white}.btn-primary:hover{background-color:#3a5378;transform:translateY(-3px)}.btn-secondary{background-color:#f1f5f9;color:#4a5568}.btn-secondary:hover{background-color:#e2e8f0}.btn-success{background-color:#10b981;color:white}.btn-success:hover{background-color:#0da271}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px}.stat-box{background:#f8fafc;border-radius:10px;padding:20px;text-align:center;border:1px solid #e2e8f0}.stat-value{font-size:2.2rem;font-weight:700;color:#2c3e50;margin:5px 0}.stat-label{color:#64748b;font-size:0.95rem}.progress-container{margin-bottom:20px}.progress-label{display:flex;justify-content:space-between;margin-bottom:8px}.progress-bar{height:12px;background-color:#e2e8f0;border-radius:6px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(to right,#4a6491,#6b8bc6);border-radius:6px;width:0%;transition:width 1s ease}.history-list{list-style:none}.history-item{padding:12px 15px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between}.history-item:last-child{border-bottom:none}.correct-answer{color:#10b981;font-weight:600}.incorrect-answer{color:#ef4444;font-weight:600}.explanation{background-color:#f0f9ff;border-left:4px solid #0ea5e9;padding:18px;border-radius:0 8px 8px 0;margin-top:20px;display:none}.explanation-title{font-weight:600;color:#0369a1;margin-bottom:8px;display:flex;align-items:center;gap:8px}.explanation-text{line-height:1.6;color:#334155}.footer{text-align:center;padding:20px;color:#64748b;font-size:0.9rem;border-top:1px solid #e2e8f0;margin-top:20px}.difficulty-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:600;margin-left:10px}.easy{background-color:#d1fae5;color:#065f46}.medium{background-color:#fef3c7;color:#92400e}.hard{background-color:#fee2e2;color:#991b1b}@media (max-width:768px){.main-content{flex-direction:column}.stats-grid{grid-template-columns:1fr}h1{font-size:2.2rem}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-landmark"></i> 历史交互学习系统</h1>
+            <p class="subtitle">通过交互式选择题巩固历史知识。题目涵盖中国古代史、世界历史与重大历史事件，每题配有详细解析，帮助您全面提升历史素养。</p>
+        </header>
+        
+        <div class="main-content">
+            <section class="quiz-section">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-question-circle"></i> 历史选择题</h2>
+                    
+                    <div class="question-container">
+                        <div class="question-number">第 <span id="current-question">1</span> 题 / 共 <span id="total-questions">10</span> 题</div>
+                        <div class="question-text" id="question-text">加载中...</div>
+                        
+                        <div class="options-container" id="options-container"></div>
+                        
+                        <div class="explanation" id="explanation">
+                            <div class="explanation-title"><i class="fas fa-lightbulb"></i> 题目解析</div>
+                            <div class="explanation-text" id="explanation-text"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="btn btn-secondary" id="prev-btn"><i class="fas fa-arrow-left"></i> 上一题</button>
+                        <button class="btn btn-success" id="check-answer-btn"><i class="fas fa-check-circle"></i> 检查答案</button>
+                        <button class="btn btn-primary" id="next-btn">下一题 <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-graduation-cap"></i> 学习要点</h2>
+                    <div id="study-tips">
+                        <p><strong>学习建议：</strong></p>
+                        <ul style="padding-left: 20px; margin-top: 10px; line-height: 1.6;">
+                            <li>仔细阅读题目和选项，注意时间、地点、人物等关键信息</li>
+                            <li>回答错误时，认真阅读解析，理解错误原因</li>
+                            <li>定期复习答错的题目，巩固薄弱知识点</li>
+                            <li>将历史事件与时间线关联记忆，形成系统认知</li>
+                            <li>结合历史背景理解事件原因和影响</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="stats-section">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> 学习进度</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="stat-value" id="correct-count">0</div><div class="stat-label">答对题数</div></div>
+                        <div class="stat-box"><div class="stat-value" id="incorrect-count">0</div><div class="stat-label">答错题数</div></div>
+                        <div class="stat-box"><div class="stat-value" id="accuracy-rate">0%</div><div class="stat-label">正确率</div></div>
+                        <div class="stat-box"><div class="stat-value" id="completed-percent">0%</div><div class="stat-label">完成进度</div></div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label"><span>学习进度</span><span id="progress-percent">0%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-history"></i> 答题记录</h2>
+                    <ul class="history-list" id="history-list"></ul>
+                </div>
+            </section>
+        </div>
+        
+        <footer class="footer">历史交互学习系统 &copy; 2026 | 基于HTML、CSS和JavaScript构建 | 设计：元宝</footer>
+    </div>
+
+    <script>
+        const historyQuestions = [
+            {id:1,question:"以下哪项是秦朝统一后实行的主要政策？",options:["实行分封制，加强地方权力","推行郡县制，加强中央集权","恢复井田制，加强土地公有制","设立节度使，加强边疆防御"],correctAnswer:1,explanation:"秦朝统一后，废除分封制，推行郡县制，将全国划分为郡、县两级行政单位，由中央直接任免官员，加强了中央集权。这是中国历史上第一次在全国范围内实行的中央集权制度。",difficulty:"medium"},
+            {id:2,question:"丝绸之路的开通主要与哪位历史人物有关？",options:["张骞","郑和","玄奘","鉴真"],correctAnswer:0,explanation:"张骞是西汉时期的外交家、探险家，他两次出使西域，开辟了汉朝通往西域的南北道路，为丝绸之路的形成奠定了基础。",difficulty:"easy"},
+            {id:3,question:"法国大革命开始的标志性事件是？",options:["攻占巴士底狱","三级会议召开","处死路易十六","颁布《人权宣言》"],correctAnswer:0,explanation:"1789年7月14日，巴黎人民攻占巴士底狱，这一事件标志着法国大革命的开始。巴士底狱是法国封建专制统治的象征，攻占它象征着人民反抗专制统治的决心。",difficulty:"medium"},
+            {id:4,question:"下列哪项不属于新文化运动的主要内容？",options:["提倡民主与科学","反对封建礼教","提倡白话文，反对文言文","主张君主立宪制"],correctAnswer:3,explanation:"新文化运动的主要内容是提倡民主与科学（德先生和赛先生），反对封建礼教，提倡白话文，主张文学革命。君主立宪制是维新派的主张，与新文化运动无关。",difficulty:"hard"},
+            {id:5,question:"美国独立战争结束的标志是？",options:["《独立宣言》的发表","约克镇战役的胜利","《巴黎和约》的签订","波士顿倾茶事件"],correctAnswer:2,explanation:"1783年《巴黎和约》的签订，正式承认美国独立，标志着美国独立战争的结束。《独立宣言》发表于1776年，宣告美国独立；约克镇战役是决定性胜利；波士顿倾茶事件是导火索。",difficulty:"medium"},
+            {id:6,question:"唐朝时期，中国与日本文化交流中最具代表性的人物是？",options:["鉴真","玄奘","义净","法显"],correctAnswer:0,explanation:"鉴真是唐代著名高僧，应日本僧人邀请，六次东渡，最终成功抵达日本。他在日本传授佛教戒律，传播中国文化，对中日文化交流做出了巨大贡献。",difficulty:"easy"},
+            {id:7,question:"第一次工业革命首先发生在哪个国家？",options:["法国","英国","德国","美国"],correctAnswer:1,explanation:"第一次工业革命首先发生在18世纪60年代的英国，以珍妮纺纱机的发明为开端，以蒸汽机的广泛应用为标志。英国具备工业革命的政治、经济和技术条件。",difficulty:"easy"},
+            {id:8,question:"明朝时期，郑和下西洋最远到达了哪里？",options:["印度西海岸","阿拉伯半岛","非洲东海岸","东南亚诸国"],correctAnswer:2,explanation:"郑和七次下西洋，最远到达了非洲东海岸和红海沿岸，包括今天的索马里、肯尼亚等地。这是中国古代规模最大、船只最多、时间最久的海上航行。",difficulty:"medium"},
+            {id:9,question:"辛亥革命推翻了中国历史上最后一个封建王朝，这个王朝是？",options:["明朝","清朝","元朝","宋朝"],correctAnswer:1,explanation:"辛亥革命发生于1911年，成功推翻了清朝的统治，结束了中国两千多年的封建帝制，建立了亚洲第一个民主共和国——中华民国。",difficulty:"easy"},
+            {id:10,question:"下列哪场战役不是第二次世界大战的转折点？",options:["斯大林格勒战役","中途岛海战","阿拉曼战役","凡尔登战役"],correctAnswer:3,explanation:'凡尔登战役是第一次世界大战中的著名战役，被称为"凡尔登绞肉机"。斯大林格勒战役是苏德战场转折点，中途岛海战是太平洋战场转折点，阿拉曼战役是北非战场转折点。',difficulty:"hard"}
+        ];
+
+        const appState = {currentQuestionIndex:0,userAnswers:new Array(historyQuestions.length).fill(null),answeredQuestions:new Array(historyQuestions.length).fill(false),correctAnswers:0,incorrectAnswers:0};
+        const questionText=document.getElementById('question-text'),optionsContainer=document.getElementById('options-container'),currentQuestionSpan=document.getElementById('current-question'),totalQuestionsSpan=document.getElementById('total-questions'),prevBtn=document.getElementById('prev-btn'),nextBtn=document.getElementById('next-btn'),checkAnswerBtn=document.getElementById('check-answer-btn'),explanation=document.getElementById('explanation'),explanationText=document.getElementById('explanation-text'),correctCount=document.getElementById('correct-count'),incorrectCount=document.getElementById('incorrect-count'),accuracyRate=document.getElementById('accuracy-rate'),completedPercent=document.getElementById('completed-percent'),progressFill=document.getElementById('progress-fill'),progressPercent=document.getElementById('progress-percent'),historyList=document.getElementById('history-list');
+
+        function initApp(){totalQuestionsSpan.textContent=historyQuestions.length;loadQuestion(appState.currentQuestionIndex);updateStats();updateHistory();updateButtons();}
+        function loadQuestion(index){const q=historyQuestions[index];currentQuestionSpan.textContent=index+1;const dText=q.difficulty==='easy'?'简单':q.difficulty==='medium'?'中等':'困难',dClass=q.difficulty;optionsContainer.innerHTML='';q.options.forEach((o,i)=>{const e=document.createElement('div');e.className='option';if(appState.userAnswers[index]===i)e.classList.add('selected');e.innerHTML=`<span class="option-letter">${String.fromCharCode(65+i)}</span><span class="option-text">${o}</span>`;e.addEventListener('click',()=>selectOption(i));optionsContainer.appendChild(e);});questionText.innerHTML=`${q.question} <span class="difficulty-badge ${dClass}">${dText}</span>`;explanation.style.display='none';if(appState.answeredQuestions[index])showAnswerResult(index);updateButtons();}
+        function selectOption(i){if(appState.answeredQuestions[appState.currentQuestionIndex])return;document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));document.querySelectorAll('.option')[i].classList.add('selected');appState.userAnswers[appState.currentQuestionIndex]=i;}
+        function checkAnswer(){const i=appState.currentQuestionIndex,q=historyQuestions[i],u=appState.userAnswers[i];if(u===null){alert('请先选择一个答案！');return}if(appState.answeredQuestions[i])return;appState.answeredQuestions[i]=true;showAnswerResult(i);u===q.correctAnswer?appState.correctAnswers++:appState.incorrectAnswers++;updateStats();updateHistory();updateButtons();}
+        function showAnswerResult(i){const q=historyQuestions[i],u=appState.userAnswers[i],o=document.querySelectorAll('.option');o.forEach(o=>o.classList.remove('correct','incorrect'));o[q.correctAnswer].classList.add('correct');if(u!==q.correctAnswer)o[u].classList.add('incorrect');explanationText.textContent=q.explanation;explanation.style.display='block';o.forEach(o=>{const n=o.cloneNode(true);o.parentNode.replaceChild(n,o);});}
+        function updateStats(){const t=appState.correctAnswers+appState.incorrectAnswers,a=t>0?Math.round((appState.correctAnswers/t)*100):0,c=Math.round((t/historyQuestions.length)*100);correctCount.textContent=appState.correctAnswers;incorrectCount.textContent=appState.incorrectAnswers;accuracyRate.textContent=`${a}%`;completedPercent.textContent=`${c}%`;progressFill.style.width=`${c}%`;progressPercent.textContent=`${c}%`;}
+        function updateHistory(){historyList.innerHTML='';for(let i=0;i<historyQuestions.length;i++){const q=historyQuestions[i],u=appState.userAnswers[i],a=appState.answeredQuestions[i],e=document.createElement('li');e.className='history-item';if(a){const c=u===q.correctAnswer?`<span class="correct-answer">正确</span>`:`<span class="incorrect-answer">错误</span>`;e.innerHTML=`<span>第 ${i+1} 题: ${q.question.substring(0,20)}...</span>${c}`;}else e.innerHTML=`<span>第 ${i+1} 题: ${q.question.substring(0,20)}...</span><span>未回答</span>`;historyList.appendChild(e);}}
+        function updateButtons(){const f=appState.currentQuestionIndex===0,l=appState.currentQuestionIndex===historyQuestions.length-1,a=appState.answeredQuestions[appState.currentQuestionIndex];prevBtn.disabled=f;nextBtn.disabled=l;if(a){checkAnswerBtn.innerHTML='<i class="fas fa-check-circle"></i> 已检查';checkAnswerBtn.disabled=true;checkAnswerBtn.classList.remove('btn-success');checkAnswerBtn.classList.add('btn-secondary');}else{checkAnswerBtn.innerHTML='<i class="fas fa-check-circle"></i> 检查答案';checkAnswerBtn.disabled=false;checkAnswerBtn.classList.remove('btn-secondary');checkAnswerBtn.classList.add('btn-success');}}
+        function nextQuestion(){if(appState.currentQuestionIndex<historyQuestions.length-1){appState.currentQuestionIndex++;loadQuestion(appState.currentQuestionIndex);}}
+        function prevQuestion(){if(appState.currentQuestionIndex>0){appState.currentQuestionIndex--;loadQuestion(appState.currentQuestionIndex);}}
+        prevBtn.addEventListener('click',prevQuestion);nextBtn.addEventListener('click',nextQuestion);checkAnswerBtn.addEventListener('click',checkAnswer);
+        document.addEventListener('DOMContentLoaded',initApp);
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>
